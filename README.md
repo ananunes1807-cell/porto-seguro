@@ -11,11 +11,12 @@ Aplicativo web de apoio emocional, respiração guiada e diário local. A frase 
 - plano pessoal de segurança com sinais, gatilhos, estratégias, lugares seguros, profissionais e contatos, salvo localmente, imprimível e incluído no backup;
 - registro pós-crise com intensidade antes e depois, possível gatilho, estratégia, resultado e observações, integrado ao diário, aos relatórios e ao backup;
 - caixa de acolhimento com textos, foto e áudio locais, com limites de tamanho e exclusão confirmada;
-- gravação de áudio no diário após permissão explícita, com reprodução e descarte antes de salvar no IndexedDB;
+- gravação local de áudio no diário após permissão explícita, sem transcrição, com timer, reprodução, edição segura e limites de 5 minutos/8 MB antes de salvar no IndexedDB;
 - Perfil de Acolhimento opcional, editável e salvo automaticamente, com frases locais ajustadas pelas preferências e avaliações;
 - relatórios resumidos por temas (11 seções fixas, sem reproduzir o diário completo) direcionados a psicologia, psiquiatria, medicina, terapia ocupacional, assistência social ou outro profissional, com prévia editável, controles de privacidade, anexo opcional dos registros completos e um prompt pronto (gratuito, sem conta, sem backend) para aprimorar o texto em qualquer IA que a pessoa já use — veja "Prompt para IA (opcional)" abaixo;
 - respiração em cinco ciclos (4 segundos inspirando e 6 soltando), com pausa, continuação, foco preso no diálogo e redução de movimento;
-- diário com título automático, sentimentos, intensidade, texto livre, campos “o que ajudou” e “o que piorou”;
+- diário com título automático, emoções múltiplas ou personalizadas, intensidade geral e intensidade opcional por emoção, texto livre, campos “o que ajudou” e “o que piorou”;
+- vocabulário educativo de emoções organizado por grupos, com explicações simples e sugestões locais ponderadas que respeitam negações e sempre dependem da confirmação da pessoa;
 - criação e edição com data/hora, identificador preservado e histórico de versões;
 - pesquisa e filtros por sentimento e data;
 - exclusão confirmada, impressão individual ou geral e relatório por período/seleção;
@@ -44,7 +45,17 @@ Abra `http://localhost:8000`. O servidor é necessário para testar o service wo
 
 Os registros usam o banco local `IndexedDB` (`portoSeguroDB`) e não são enviados pelo aplicativo para GitHub, Firebase ou outro serviço. Na primeira abertura, registros das chaves legadas `portoSeguro.diario.v2` ou `portoSeguro.diario.v1` são copiados e conferidos sem apagar a cópia antiga. O contato de confiança permanece em `localStorage` por ser uma configuração deste aparelho.
 
-Sem um PIN configurado, o armazenamento fica em texto simples; com um PIN ativo, passa a ser cifrado neste aparelho. Sem ativar a sincronização (opcional, por conta), celular e computador não compartilham dados; além disso, localhost, Firebase e GitHub Pages mantêm dados locais separados. Limpar os dados do navegador pode apagar o diário. O modo anônimo não é adequado. Use **Baixar backup** regularmente e guarde o JSON onde preferir. Veja `privacidade.html`.
+As sugestões de emoções são calculadas em `emotions.js`, no próprio navegador. O texto do diário não é enviado a uma IA ou serviço externo para produzir essas sugestões. O fluxo opcional de revisão dos relatórios continua manual e separado.
+
+## Testes de funções
+
+Execute com Node.js:
+
+```bash
+node tests/run-tests.js
+```
+
+Sem um PIN configurado, o armazenamento fica em texto simples; com um PIN ativo, o IndexedDB passa a ser cifrado neste aparelho. A cifragem por PIN não é ativada no fallback em `localStorage`; nesse modo o aplicativo preserva os dados e mostra a limitação explicitamente. Para trocar o PIN, remova o atual e crie outro. Feche as demais abas do Porto Seguro antes de ativar ou remover o PIN. Sem ativar a sincronização (opcional, por conta), celular e computador não compartilham dados; além disso, localhost, Firebase e GitHub Pages mantêm dados locais separados. Limpar os dados do navegador pode apagar o diário. O modo anônimo não é adequado. Use **Baixar backup** regularmente e guarde o JSON onde preferir. Veja `privacidade.html`.
 
 O Porto Seguro não diagnostica, não substitui terapia, atendimento médico ou serviço de emergência. Não há analytics, cookies publicitários ou coleta de informações fora da sincronização opcional que você mesma(o) ativa.
 
@@ -83,7 +94,7 @@ Veja `privacidade.html`, seção "Limites do prompt para IA", para os avisos com
 - a sincronização entre aparelhos é opcional, só cobre texto (sem fotos/áudio) e depende de gatilhos automáticos (desbloqueio e reconexão), não é em tempo real;
 - limites e disponibilidade do `IndexedDB` variam por navegador;
 - o ícone atual é SVG; alguns dispositivos antigos podem exigir ícones PNG de 192 e 512 px;
-- fotos e áudios ficam apenas no navegador e não são incluídos no backup JSON nem na sincronização;
+- fotos e áudios ficam apenas no navegador e não são incluídos no backup JSON nem na sincronização; restaurar um backup com “Substituir” remove os áudios do diário atual após confirmação, pois o arquivo não contém esses blobs;
 - sincronizar fotos/áudios exigiria Firebase Storage e o plano pago (Blaze) do projeto — não incluído nesta etapa;
 - o prompt para IA depende de colar manualmente a resposta em um serviço de terceiros (fora do controle do Porto Seguro); a qualidade e a privacidade dessa etapa seguem as políticas do serviço de IA escolhido pela própria pessoa;
 - as listas de palavras-chave usadas no resumo local e na detecção de situações de risco são um ponto de partida razoável, mas ainda não passaram por revisão clínica formal; elas podem gerar falsos positivos e falsos negativos.

@@ -7,3 +7,4 @@ porto-seguro-beta-github.zip
 functions/node_modules/
 functions/.env
 functions/.env.*
+.claude/

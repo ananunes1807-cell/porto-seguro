@@ -4,8 +4,15 @@
     "ignore": [
       "firebase.json",
       ".firebaserc",
+      ".gitignore",
       ".git/**",
       ".github/**",
+      ".claude/**",
+      "tests/**",
+      "README.md",
+      "firestore-debug.log",
+      "firestore.rules",
+      "firestore.indexes.json",
       "porto-seguro-beta-github.zip"
     ],
     "cleanUrls": true

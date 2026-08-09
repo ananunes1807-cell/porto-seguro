@@ -1,9 +1,11 @@
-const CACHE_NAME = 'porto-seguro-v21';
+const CACHE_NAME = 'porto-seguro-v25';
 const ARQUIVOS = [
     './',
     './index.html',
     './style.css',
     './storage.js',
+    './emotions.js',
+    './audio.js',
     './script.js',
     './sync.js',
     './manifest.webmanifest',
