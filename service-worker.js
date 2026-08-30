@@ -1,4 +1,4 @@
-const CACHE_NAME = 'porto-seguro-v25';
+const CACHE_NAME = 'porto-seguro-v26';
 const ARQUIVOS = [
     './',
     './index.html',
@@ -37,8 +37,10 @@ self.addEventListener('fetch', (evento) => {
     evento.respondWith(
         fetch(evento.request)
             .then((resposta) => {
-                const copia = resposta.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(evento.request, copia));
+                if (resposta.ok) {
+                    const copia = resposta.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(evento.request, copia));
+                }
                 return resposta;
             })
             .catch(() => caches.match(evento.request).then((resposta) => resposta || caches.match('./index.html')))
