@@ -165,7 +165,7 @@ teste('IA não substitui contagens emocionais locais',()=>assert.equal(estado.da
 teste('JSON parcial mantém campos locais ausentes',()=>assert.equal(estado.dadosRelatorioAtual.risco,'Risco local'));
 teste('JSON inválido usa fallback sem alterar dados',()=>{elementos['#resposta-ia-colada'].value='{inválido';const antes=estado.dadosRelatorioAtual.mudancas;contexto.aplicarRespostaIA();assert.equal(estado.dadosRelatorioAtual.mudancas,antes)});
 
-const fonteSyncTeste=fonteSync.replace(/import\s+[\s\S]*?\s+from\s+'https:\/\/[^']+';\s*/g,'').replace('const ITERACOES_SINCRONIZACAO = 600000;','const ITERACOES_SINCRONIZACAO = 1000;');
+const fonteSyncTeste=fonteSync.replace(/import\s+[\s\S]*?\s+from\s+'[^']+';\s*/g,'').replace('const ITERACOES_SINCRONIZACAO = 600000;','const ITERACOES_SINCRONIZACAO = 1000;');
 function criarSyncTeste({storage,getDocImpl,getDocsImpl,setDocImpl,uid='usuario-teste',dadosIniciais=[],dadosCompartilhados=null,aoSetItem}={}){
   const auth={currentUser:{uid,email:'teste@example.com'}},callbacksAuth=[],dadosLocais=dadosCompartilhados||new Map(dadosIniciais),metricas={getDocs:0,setDoc:0,setDocs:[],estadoSyncGravado:0};
   if(dadosCompartilhados)for(const [chave,valor] of dadosIniciais)if(!dadosLocais.has(chave))dadosLocais.set(chave,valor);

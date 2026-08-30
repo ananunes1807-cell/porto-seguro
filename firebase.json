@@ -15,7 +15,18 @@
       "firestore.indexes.json",
       "porto-seguro-beta-github.zip"
     ],
-    "cleanUrls": true
+    "cleanUrls": true,
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'sha256-T7uIZ/CFFwjcvfeALSnyJJvqGfHX/ldBidwHrnQ5JoU=' 'sha256-yUsjsldKEND1JmzBkDQhs2+Ni32bDrXSNyoQltspSIc=' 'sha256-ISinzWJMC8FSgkkYrql+oWUFkJ9msBrr3n9b4nPg8pE='; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com http://localhost:9099 http://localhost:8085; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'"
+          }
+        ]
+      }
+    ]
   },
   "firestore": {
     "rules": "firestore.rules",
