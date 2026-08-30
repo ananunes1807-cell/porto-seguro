@@ -12,16 +12,16 @@
 // memória. O envelope de cada documento é o mesmo formato do storage.js local:
 // {<campoId>, cifrado:true, iv, dados}.
 
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { initializeApp } from './vendor/firebase/firebase-app.js';
 import {
   getAuth, connectAuthEmulator, onAuthStateChanged,
   createUserWithEmailAndPassword, signInWithEmailAndPassword,
   GoogleAuthProvider, signInWithPopup, signOut as signOutFirebase
-} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+} from './vendor/firebase/firebase-auth.js';
 import {
   getFirestore, connectFirestoreEmulator,
   doc, getDoc, setDoc, collection, getDocs, serverTimestamp
-} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+} from './vendor/firebase/firebase-firestore.js';
 
 window.PortoSeguroSync = (() => {
   // Configuração real do app Web "Porto Seguro Web", registrado no projeto

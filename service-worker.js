@@ -1,4 +1,4 @@
-const CACHE_NAME = 'porto-seguro-v26';
+const CACHE_NAME = 'porto-seguro-v27';
 const ARQUIVOS = [
     './',
     './index.html',
@@ -10,7 +10,10 @@ const ARQUIVOS = [
     './sync.js',
     './manifest.webmanifest',
     './favicon.svg',
-    './privacidade.html'
+    './privacidade.html',
+    './vendor/firebase/firebase-app.js',
+    './vendor/firebase/firebase-auth.js',
+    './vendor/firebase/firebase-firestore.js'
 ];
 
 self.addEventListener('install', (evento) => {
